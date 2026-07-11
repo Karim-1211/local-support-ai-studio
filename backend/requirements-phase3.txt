@@ -1,0 +1,2 @@
+# Install this after the original requirements.txt
+langchain-text-splitters

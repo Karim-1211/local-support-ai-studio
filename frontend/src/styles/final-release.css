@@ -1,0 +1,452 @@
+/* =========================================================
+   LocalSupport AI Studio v1.0 — Final Release
+   Composer stability + Studio readability
+   ========================================================= */
+
+/* ---------- Application viewport architecture ---------- */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden !important;
+}
+
+.app-shell {
+  display: grid !important;
+  grid-template-columns:
+    var(--sidebar-width, 260px)
+    minmax(0, 1fr)
+    var(--source-panel-width, 320px) !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.workspace {
+  display: grid !important;
+  grid-template-rows:
+    auto
+    auto
+    minmax(0, 1fr)
+    auto
+    auto !important;
+  width: 100%;
+  height: 100dvh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.topbar {
+  grid-row: 1;
+}
+
+.error-banner {
+  grid-row: 2;
+}
+
+.chat-area {
+  grid-row: 3;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+.composer {
+  grid-row: 4;
+}
+
+.composer-note {
+  grid-row: 5;
+}
+
+/* ---------- True ChatGPT-style composer ---------- */
+
+.composer {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-self: end !important;
+  align-items: flex-end !important;
+  width: min(900px, calc(100% - 34px)) !important;
+  height: auto !important;
+  min-height: 62px !important;
+  max-height: 178px !important;
+  margin: 10px auto 0 !important;
+  padding: 6px 7px 6px 17px !important;
+  overflow: hidden !important;
+  border-radius: 19px !important;
+}
+
+.composer__textarea,
+.composer textarea {
+  display: block !important;
+  flex: 1 1 auto !important;
+  align-self: flex-end !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  height: 48px;
+  min-height: 48px !important;
+  max-height: 156px !important;
+  margin: 0 !important;
+  padding: 13px 7px 10px 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  line-height: 1.48 !important;
+  resize: none !important;
+}
+
+.composer__send {
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+}
+
+.composer-note {
+  position: relative !important;
+  inset: auto !important;
+  min-height: 25px !important;
+  flex: 0 0 auto !important;
+  padding: 5px 10px 8px !important;
+}
+
+/* Ensure no parent or legacy rule can turn the input into a large panel. */
+.workspace .composer,
+.workspace form.composer,
+.chat-area + .composer {
+  block-size: auto !important;
+  min-block-size: 62px !important;
+  max-block-size: 178px !important;
+}
+
+.workspace .composer textarea {
+  block-size: 48px;
+  min-block-size: 48px !important;
+  max-block-size: 156px !important;
+}
+
+/* Keep useful breathing room above the fixed composer. */
+.message-list {
+  padding-bottom: 28px !important;
+}
+
+/* ---------- Compact final dashboard ---------- */
+
+.chat-area:has(.welcome-panel) {
+  padding-top: clamp(20px, 3.2vh, 38px) !important;
+  padding-bottom: 20px !important;
+}
+
+.welcome-panel {
+  margin-bottom: 20px !important;
+  padding-block: clamp(22px, 2.5vw, 32px) !important;
+}
+
+.quick-start-card {
+  min-height: 104px !important;
+}
+
+/* ---------- AI Studio Pro: readable information hierarchy ---------- */
+
+.studio-panel {
+  width: min(500px, calc(100vw - 24px)) !important;
+  color: #f7fbff !important;
+  border-left: 1px solid #234c78 !important;
+  background:
+    radial-gradient(circle at 96% 0%, rgba(113, 48, 255, 0.18), transparent 29%),
+    radial-gradient(circle at 0% 18%, rgba(0, 168, 255, 0.13), transparent 26%),
+    #06101f !important;
+  box-shadow:
+    -28px 0 80px rgba(0, 0, 0, 0.50),
+    inset 1px 0 0 rgba(105, 191, 255, 0.07) !important;
+}
+
+.studio-panel::before {
+  inset: 0 500px 0 0 !important;
+  background: rgba(0, 5, 15, 0.60) !important;
+  backdrop-filter: blur(7px) saturate(115%) !important;
+}
+
+.studio-panel__header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  min-height: 94px;
+  align-items: center !important;
+  padding: 22px 24px !important;
+  border-bottom: 1px solid #1b3b61 !important;
+  background: rgba(6, 16, 31, 0.92) !important;
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.studio-panel__header .eyebrow {
+  color: #35c9ff !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.11em !important;
+}
+
+.studio-panel__header h2 {
+  margin-top: 7px !important;
+  color: #ffffff !important;
+  font-size: 23px !important;
+  line-height: 1.15 !important;
+}
+
+.studio-panel__header .icon-button {
+  width: 38px !important;
+  height: 38px !important;
+  color: #c6d5e9 !important;
+  border: 1px solid #24496f !important;
+  background: #0b1b31 !important;
+}
+
+.studio-panel__header .icon-button:hover {
+  color: #ffffff !important;
+  border-color: #4a86bd !important;
+  background: #122944 !important;
+}
+
+.studio-panel__content {
+  gap: 16px !important;
+  padding: 18px !important;
+}
+
+.studio-card,
+.studio-metric {
+  color: #f5f9ff !important;
+  border: 1px solid #193d65 !important;
+  background:
+    linear-gradient(145deg, rgba(13, 31, 55, 0.98), rgba(8, 23, 43, 0.98))
+    !important;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025) !important;
+}
+
+.studio-card {
+  padding: 17px !important;
+  border-radius: 17px !important;
+}
+
+.studio-card--highlight {
+  border-color: #296697 !important;
+  background:
+    linear-gradient(135deg, rgba(11, 49, 82, 0.98), rgba(16, 27, 62, 0.98))
+    !important;
+}
+
+.studio-card__title {
+  margin-bottom: 15px !important;
+  color: #f8fbff !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.055em !important;
+}
+
+.studio-card__title svg {
+  width: 18px;
+  height: 18px;
+  color: #4ed4ff !important;
+}
+
+.studio-health-grid {
+  gap: 11px !important;
+}
+
+.studio-health-grid > div {
+  min-height: 82px;
+  align-content: center;
+  padding: 14px !important;
+  border-color: #244b75 !important;
+  background: #0a1c34 !important;
+}
+
+.studio-health-grid span,
+.studio-detail-list span {
+  color: #9fb3cc !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+}
+
+.health-value {
+  margin-top: 5px;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+
+.studio-metric-grid {
+  gap: 11px !important;
+}
+
+.studio-metric {
+  min-height: 112px !important;
+  padding: 16px !important;
+  border-radius: 16px !important;
+}
+
+.studio-metric svg {
+  width: 19px;
+  height: 19px;
+  color: #5acfff !important;
+}
+
+.studio-metric strong {
+  margin-top: 3px;
+  color: #ffffff !important;
+  font-size: 26px !important;
+  line-height: 1 !important;
+}
+
+.studio-metric span {
+  color: #aabbd0 !important;
+  font-size: 9px !important;
+  letter-spacing: 0.04em;
+}
+
+.studio-detail-list {
+  border-color: #24476e !important;
+  background: #24476e !important;
+}
+
+.studio-detail-list > div {
+  min-height: 49px !important;
+  padding: 11px 13px !important;
+  background: #0a1b31 !important;
+}
+
+.studio-detail-list strong {
+  max-width: 58%;
+  color: #f9fbff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  white-space: normal !important;
+  line-height: 1.35;
+}
+
+.studio-empty {
+  padding: 15px;
+  border: 1px dashed #31567e;
+  border-radius: 12px;
+  color: #afc1d7 !important;
+  background: rgba(9, 26, 47, 0.70);
+  font-size: 11px !important;
+  line-height: 1.65 !important;
+}
+
+.studio-source-list {
+  gap: 10px !important;
+}
+
+.studio-source-row {
+  min-height: 72px;
+  padding: 12px !important;
+  border-color: #24486f !important;
+  background: #0a1b31 !important;
+}
+
+.studio-source-row__icon {
+  width: 39px !important;
+  height: 39px !important;
+  color: #66d9ff !important;
+  background: rgba(31, 127, 214, 0.17) !important;
+}
+
+.studio-source-row__body strong {
+  color: #ffffff !important;
+  font-size: 11px !important;
+  line-height: 1.35;
+}
+
+.studio-source-row__body span,
+.studio-source-row__status small {
+  color: #9db0c9 !important;
+  font-size: 9px !important;
+  line-height: 1.4;
+}
+
+.source-health {
+  padding: 5px 8px !important;
+  font-size: 8px !important;
+}
+
+.source-health--healthy {
+  color: #43efba !important;
+  border: 1px solid rgba(67, 239, 186, 0.20);
+  background: rgba(31, 186, 139, 0.13) !important;
+}
+
+/* Stronger native scrollbar visibility inside Studio. */
+.studio-panel__content {
+  scrollbar-color: #2c78ba #09192d;
+  scrollbar-width: thin;
+}
+
+.studio-panel__content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.studio-panel__content::-webkit-scrollbar-track {
+  background: #09192d;
+}
+
+.studio-panel__content::-webkit-scrollbar-thumb {
+  border: 2px solid #09192d;
+  border-radius: 999px;
+  background: #2c78ba;
+}
+
+/* ---------- Responsive final release ---------- */
+
+@media (max-width: 1180px) {
+  .app-shell {
+    grid-template-columns:
+      var(--sidebar-width, 240px)
+      minmax(0, 1fr)
+      var(--source-panel-width, 290px) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .composer {
+    width: calc(100% - 20px) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .studio-panel {
+    width: 100vw !important;
+  }
+
+  .studio-panel::before {
+    display: none !important;
+  }
+
+  .studio-panel__content {
+    padding: 12px !important;
+  }
+
+  .studio-card {
+    padding: 14px !important;
+  }
+}

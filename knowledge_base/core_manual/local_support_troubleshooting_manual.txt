@@ -1,0 +1,120 @@
+LocalSupport AI - Windows, Wi-Fi and Python Troubleshooting Manual
+
+Scope: This manual supports Windows 10/11, Wi-Fi/networking, Python setup, pip, virtual environments, and local development services. The chatbot must use this content as evidence and must not invent unsupported solutions.
+
+1. Wi-Fi is connected but there is no internet
+Symptoms: Windows shows Connected, but websites do not open or applications report that the device is offline.
+Likely causes: Temporary router failure, invalid IP configuration, DNS failure, VPN/proxy interference, or a disabled network adapter.
+Resolution:
+1. Check another device on the same Wi-Fi. If all devices fail, restart the router and modem.
+2. On Windows, turn Wi-Fi off for 10 seconds and turn it on again.
+3. Open Settings > Network & Internet > Proxy and disable any proxy that you did not configure.
+4. Open Command Prompt as Administrator and run: ipconfig /flushdns
+5. Then run: ipconfig /release followed by ipconfig /renew
+6. Restart Windows and test a trusted website.
+Verification: Run ping 8.8.8.8 and then ping google.com. If the first works but the second fails, the remaining problem is usually DNS.
+Escalation: Escalate to the internet service provider if every device fails after the router is restarted.
+
+2. Windows cannot find or connect to a Wi-Fi network
+Symptoms: The required network is missing, connection repeatedly fails, or Windows displays 'Can't connect to this network.'
+Likely causes: Incorrect saved credentials, disabled adapter, outdated driver, weak signal, or incompatible router security mode.
+Resolution:
+1. Move closer to the router and confirm Airplane mode is disabled.
+2. Go to Settings > Network & Internet > Wi-Fi > Manage known networks.
+3. Select the network, click Forget, and reconnect using the correct password.
+4. Open Device Manager > Network adapters and enable the wireless adapter if it is disabled.
+5. Right-click the wireless adapter, choose Update driver, and restart the computer.
+6. If the issue continues, use Settings > Network & Internet > Advanced network settings > Network reset.
+Verification: Confirm that Windows receives an IPv4 address by running ipconfig.
+Escalation: Escalate if the adapter is missing from Device Manager or shows a persistent hardware error.
+
+3. Internet connection is unusually slow
+Symptoms: Downloads, video calls, or websites are much slower than expected.
+Likely causes: Weak signal, background downloads, congestion, old router firmware, malware, or an overloaded DNS service.
+Resolution:
+1. Run a speed test near the router and compare it with the subscribed plan.
+2. Pause cloud sync, game downloads, Windows Update, and other high-bandwidth applications.
+3. Restart the router and computer.
+4. Use the 5 GHz network when close to the router; use 2.4 GHz when farther away.
+5. Open Task Manager > Processes and sort by Network to identify heavy usage.
+6. Scan Windows Security for malware and unwanted software.
+Verification: Repeat the speed test with only one device connected.
+Escalation: Contact the service provider if wired and wireless tests are both consistently below the plan speed.
+
+4. Windows Update fails or is stuck
+Symptoms: Updates remain at 0%, repeatedly fail, or display an installation error.
+Likely causes: Insufficient disk space, corrupted update cache, disabled services, or damaged system files.
+Resolution:
+1. Restart the computer and ensure at least 10 GB of free disk space is available.
+2. Open Settings > System > Troubleshoot > Other troubleshooters and run Windows Update.
+3. Open Command Prompt as Administrator and run: sfc /scannow
+4. After SFC finishes, run: DISM /Online /Cleanup-Image /RestoreHealth
+5. Restart the Windows Update service from Services if it is stopped.
+6. Retry the update from Settings > Windows Update.
+Verification: Open Windows Update history and confirm the update status is Successfully installed.
+Escalation: Escalate if DISM cannot repair the image or the same error remains after a clean restart.
+
+5. Bluetooth device does not connect
+Symptoms: Headphones, keyboard, mouse, or phone cannot pair or frequently disconnect.
+Likely causes: Pairing mode is off, old pairing records, low battery, driver issues, or radio interference.
+Resolution:
+1. Charge the device and place it in pairing mode.
+2. Turn Bluetooth off and on in Windows Settings.
+3. Remove the device from Bluetooth & devices and pair it again.
+4. Restart both the Windows computer and the Bluetooth device.
+5. Update the Bluetooth driver through Device Manager.
+6. Run the Bluetooth troubleshooter from Windows Settings.
+Verification: Confirm the device appears as Connected and test audio or input for at least one minute.
+Escalation: Escalate if Bluetooth is missing from Windows or multiple known-working devices fail.
+
+6. Python is installed but the python command is not recognized
+Symptoms: PowerShell or Command Prompt reports that 'python' is not recognized.
+Likely causes: Python was not added to PATH, an App Execution Alias is intercepting the command, or the terminal has not been restarted.
+Resolution:
+1. Run py --version. If it works, Python is installed and the Windows Python Launcher is available.
+2. Close and reopen the terminal after installation.
+3. Open Settings > Apps > Advanced app settings > App execution aliases and disable conflicting Store aliases.
+4. Re-run the Python installer and select Add Python to PATH.
+5. Alternatively, add the Python installation folder and its Scripts folder to the user PATH.
+6. Run python --version and where.exe python to confirm the active interpreter.
+Verification: The command python --version should return the expected Python version.
+Escalation: Reinstall Python from the official installer if no valid interpreter can be located.
+
+7. pip is not recognized or cannot install packages
+Symptoms: The terminal reports that pip is not recognized, or installation fails because pip is unavailable.
+Likely causes: The Scripts directory is missing from PATH, pip is not installed, or the wrong Python interpreter is active.
+Resolution:
+1. Use python -m pip --version instead of calling pip directly.
+2. If pip is missing, run: python -m ensurepip --upgrade
+3. Upgrade pip with: python -m pip install --upgrade pip
+4. Check the active Python using: where.exe python
+5. Install the package with: python -m pip install package_name
+6. For a project, activate its virtual environment before installing dependencies.
+Verification: Run python -m pip list and confirm that pip and the required package appear.
+Escalation: Escalate if ensurepip fails because the Python installation is incomplete.
+
+8. Python virtual environment does not activate
+Symptoms: The activate command fails, the prompt does not show the environment name, or PowerShell blocks the activation script.
+Likely causes: The wrong command is used, the environment is damaged, or PowerShell execution policy blocks local scripts.
+Resolution:
+1. Create the environment with: py -3.12 -m venv .venv
+2. In PowerShell, activate it with: .venv\Scripts\Activate.ps1
+3. If scripts are blocked, run: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+4. Close and reopen PowerShell, then activate the environment again.
+5. Run python --version and where.exe python.
+6. If the path is incorrect, delete the environment and recreate it using the required Python version.
+Verification: The terminal begins with (.venv) and python points to .venv\Scripts\python.exe.
+Escalation: Escalate if organizational policy prevents script execution changes.
+
+9. Localhost application or development port does not open
+Symptoms: A browser cannot open localhost, or the terminal reports that the port is already in use.
+Likely causes: The server is not running, it is bound to another port, Windows Firewall blocks it, or another process owns the port.
+Resolution:
+1. Check the server terminal for its exact host and port.
+2. Try both http://127.0.0.1:PORT and http://localhost:PORT.
+3. Run netstat -ano | findstr :PORT to identify the process using the port.
+4. Use tasklist /FI "PID eq PID_NUMBER" to identify that process.
+5. Stop the conflicting process or configure the application to use another port.
+6. Allow the application through Windows Firewall when prompted.
+Verification: The browser should receive a valid page or API response from the expected port.
+Escalation: Escalate if a security policy or managed firewall prevents local development services.

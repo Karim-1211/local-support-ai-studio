@@ -1,0 +1,153 @@
+/* =========================================================
+   Phase 7C — Productivity Features
+   ========================================================= */
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.message-actions button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 5px 8px;
+  color: var(--premium-text-muted);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.message-actions button:hover:not(:disabled),
+.message-actions button.is-selected {
+  color: var(--premium-text);
+  border-color: var(--premium-border);
+  background: var(--premium-surface-hover);
+}
+
+.message-actions button.is-selected {
+  color: var(--premium-primary);
+}
+
+.message-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.export-menu {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  z-index: 3000;
+  width: min(560px, calc(100vw - 30px));
+  overflow: hidden;
+  border: 1px solid var(--premium-border-strong);
+  border-radius: 18px;
+  color: var(--premium-text);
+  background: var(--premium-surface-solid);
+  box-shadow: var(--premium-shadow-lg);
+  transform: translate(-50%, -50%);
+  animation: phase7c-dialog-in 160ms ease-out;
+}
+
+.export-menu::before {
+  position: fixed;
+  inset: -100vh -100vw;
+  z-index: -1;
+  background: rgba(0, 5, 16, 0.72);
+  backdrop-filter: blur(8px);
+  content: "";
+}
+
+.export-menu__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--premium-border);
+  padding: 18px;
+}
+
+.export-menu__header > div {
+  display: grid;
+  gap: 5px;
+}
+
+.export-menu__header strong {
+  font-size: 16px;
+}
+
+.export-menu__header span {
+  color: var(--premium-text-muted);
+  font-size: 11px;
+}
+
+.export-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+
+.export-menu__grid > button {
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--premium-border);
+  border-radius: 13px;
+  padding: 14px;
+  color: var(--premium-text-soft);
+  background: var(--premium-surface-soft);
+  text-align: left;
+}
+
+.export-menu__grid > button:hover {
+  color: var(--premium-text);
+  border-color: var(--premium-primary);
+  background: var(--premium-surface-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--premium-shadow-sm);
+}
+
+.export-menu__grid > button > svg {
+  flex: 0 0 auto;
+  color: var(--premium-primary);
+}
+
+.export-menu__grid > button > span {
+  display: grid;
+  gap: 4px;
+}
+
+.export-menu__grid strong {
+  color: inherit;
+  font-size: 12px;
+}
+
+.export-menu__grid small {
+  color: var(--premium-text-muted);
+  font-size: 10px;
+}
+
+@keyframes phase7c-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 10px)) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .export-menu__grid {
+    grid-template-columns: 1fr;
+  }
+}

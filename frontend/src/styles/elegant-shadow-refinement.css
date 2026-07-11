@@ -1,0 +1,208 @@
+/* =========================================================
+   Elegant Shadow Refinement
+   Replaces strong neon glow with subtle premium depth
+   ========================================================= */
+
+:root {
+  --elegant-shadow-xs: 0 3px 10px rgba(0, 0, 0, 0.12);
+  --elegant-shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.16);
+  --elegant-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.20);
+  --elegant-inset: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* Brand mark */
+
+.brand__logo,
+.logo-badge,
+.account-card__avatar {
+  box-shadow:
+    var(--elegant-shadow-xs),
+    var(--elegant-inset) !important;
+  filter: none !important;
+}
+
+/* Hero / welcome panel */
+
+.welcome-panel {
+  border-color: color-mix(
+    in srgb,
+    var(--premium-primary) 22%,
+    var(--premium-border)
+  ) !important;
+  box-shadow:
+    var(--elegant-shadow-md),
+    var(--elegant-inset) !important;
+}
+
+.welcome-panel::before,
+.welcome-panel::after {
+  opacity: 0.28 !important;
+  filter: blur(22px) !important;
+}
+
+/* Composer */
+
+.composer {
+  box-shadow:
+    0 -6px 18px rgba(0, 0, 0, 0.08),
+    0 10px 26px rgba(0, 0, 0, 0.18),
+    var(--elegant-inset) !important;
+}
+
+.composer:focus-within {
+  border-color: color-mix(
+    in srgb,
+    var(--premium-primary) 54%,
+    var(--premium-border)
+  ) !important;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.20),
+    0 0 0 3px color-mix(
+      in srgb,
+      var(--premium-primary) 10%,
+      transparent
+    ),
+    var(--elegant-inset) !important;
+}
+
+/* Primary buttons */
+
+.new-chat-button,
+.upload-button,
+.composer__send,
+.topbar-export-button {
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.18),
+    var(--elegant-inset) !important;
+}
+
+.new-chat-button:hover,
+.upload-button:hover,
+.composer__send:hover,
+.topbar-export-button:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 11px 24px rgba(0, 0, 0, 0.22),
+    var(--elegant-inset) !important;
+}
+
+/* Remove colored bloom from active toggles and pills */
+
+.source-toggle,
+.toggle,
+.switch,
+.status-pill,
+.studio-toggle-button,
+.topbar-theme-button,
+.conversation-item--active,
+.message__avatar,
+.source-card__icon {
+  filter: none !important;
+}
+
+.source-toggle,
+.toggle,
+.switch {
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.16),
+    var(--elegant-inset) !important;
+}
+
+.source-toggle[aria-checked="true"],
+.toggle[aria-checked="true"],
+.switch[aria-checked="true"] {
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.18),
+    var(--elegant-inset) !important;
+}
+
+/* Cards */
+
+.source-card,
+.prompt-template,
+.quick-start-card,
+.conversation-item,
+.message__content,
+.evidence-panel,
+.explainability,
+.studio-card,
+.studio-metric {
+  box-shadow:
+    0 7px 20px rgba(0, 0, 0, 0.10),
+    var(--elegant-inset) !important;
+}
+
+.source-card:hover,
+.prompt-template:hover,
+.quick-start-card:hover,
+.conversation-item:hover,
+.studio-card:hover,
+.studio-metric:hover {
+  box-shadow:
+    0 11px 26px rgba(0, 0, 0, 0.15),
+    var(--elegant-inset) !important;
+}
+
+/* Headings: retain color, remove glow */
+
+.gradient-text,
+.welcome-panel h2,
+.hero-title,
+.neon-heading {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Dark mode refinement */
+
+:root[data-theme="dark"] .welcome-panel,
+:root[data-theme="dark"] .composer,
+:root[data-theme="dark"] .source-card,
+:root[data-theme="dark"] .quick-start-card,
+:root[data-theme="dark"] .conversation-item {
+  backdrop-filter: blur(14px) saturate(118%) !important;
+}
+
+:root[data-theme="dark"] .welcome-panel {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(67, 86, 255, 0.07),
+      transparent 42%
+    ),
+    rgba(4, 12, 27, 0.94) !important;
+}
+
+:root[data-theme="dark"] .composer {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(5, 15, 33, 0.97),
+      rgba(7, 17, 36, 0.97)
+    ) !important;
+}
+
+/* Light mode refinement */
+
+:root[data-theme="light"] .welcome-panel,
+:root[data-theme="light"] .composer,
+:root[data-theme="light"] .source-card,
+:root[data-theme="light"] .quick-start-card {
+  box-shadow:
+    0 10px 28px rgba(45, 76, 124, 0.08),
+    var(--elegant-inset) !important;
+}
+
+/* Respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .new-chat-button:hover,
+  .upload-button:hover,
+  .composer__send:hover,
+  .topbar-export-button:hover,
+  .source-card:hover,
+  .quick-start-card:hover,
+  .conversation-item:hover {
+    transform: none !important;
+  }
+}
